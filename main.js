@@ -702,6 +702,7 @@ const app = express();
 // the Render health check) send no Origin header at all and are unaffected
 // either way — this only restricts actual browser-based cross-origin calls.
 const ALLOWED_ORIGINS = [FRONTEND_URL, 'https://todaybread.netlify.app', 'https://todaybread.com.ng', 'https://www.todaybread.com.ng', 'http://localhost:3000', 'http://localhost:5173'];
+app.use(cors({
   origin: (origin, callback) => {
     if (!origin || ALLOWED_ORIGINS.includes(origin)) return callback(null, true);
     callback(new Error('Not allowed by CORS'));
